@@ -1,75 +1,101 @@
-# React + TypeScript + Vite
+# 📚 Book Library Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Một ứng dụng quản lý thư viện sách được xây dựng với React, TypeScript và Vite. Ứng dụng cho phép bạn thêm, chỉnh sửa, xóa, tìm kiếm và sắp xếp sách một cách dễ dàng.
 
-Currently, two official plugins are available:
+## ✨ Tính năng
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 📖 **Quản lý sách**: Thêm, chỉnh sửa và xóa sách
+- 🔍 **Tìm kiếm**: Tìm kiếm sách theo tên hoặc tác giả
+- 🏷️ **Lọc theo thể loại**: Lọc sách theo các thể loại khác nhau
+- 📊 **Sắp xếp**: Sắp xếp sách theo tên hoặc năm xuất bản
+- 🎨 **Giao diện đẹp**: Sử dụng Material-UI với thiết kế responsive
+- ⚡ **Hiệu suất cao**: Được tối ưu với React hooks và useMemo
 
-## React Compiler
+## 🛠️ Công nghệ sử dụng
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **React 18** - Thư viện UI
+- **TypeScript** - Type safety
+- **Vite** - Build tool nhanh
+- **Material-UI** - Component library
+- **Tailwind CSS** - Styling
+- **ESLint** - Code linting
 
-Note: This will impact Vite dev & build performances.
+## 🚀 Cài đặt và chạy dự án
 
-## Expanding the ESLint configuration
+### Yêu cầu hệ thống
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js (phiên bản 16 trở lên)
+- npm hoặc yarn
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Các bước cài đặt
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/your-username/redux_toolkit_3.git
+   cd redux_toolkit_3
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. **Cài đặt dependencies**
+   ```bash
+   npm install
+   # hoặc
+   yarn install
+   ```
+
+3. **Chạy ứng dụng**
+   ```bash
+   npm run dev
+   # hoặc
+   yarn dev
+   ```
+
+4. **Mở trình duyệt**
+   
+   Truy cập [http://localhost:5173](http://localhost:5173) để xem ứng dụng
+
+## 📁 Cấu trúc dự án
+
+```
+src/
+├── components/
+│   ├── BookForm.tsx          # Form thêm/sửa sách
+│   ├── BookItem.tsx          # Component hiển thị từng cuốn sách
+│   ├── BookList.tsx          # Danh sách sách
+│   ├── BookSearchSortFilter.tsx # Tìm kiếm và lọc
+│   └── types.ts              # Định nghĩa TypeScript types
+├── App.tsx                   # Component chính
+├── main.tsx                  # Entry point
+└── index.css                 # Global styles
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎯 Cách sử dụng
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Thêm sách mới**: Click nút "Add Book" và điền thông tin
+2. **Chỉnh sửa sách**: Click icon edit trên card sách
+3. **Xóa sách**: Click icon delete trên card sách
+4. **Tìm kiếm**: Nhập từ khóa vào ô tìm kiếm
+5. **Lọc theo thể loại**: Chọn thể loại từ dropdown
+6. **Sắp xếp**: Chọn tiêu chí sắp xếp từ dropdown
+7. **Reset bộ lọc**: Click nút "Clear"
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🔧 Scripts có sẵn
+
+- `npm run dev` - Chạy ứng dụng ở chế độ development
+- `npm run build` - Build ứng dụng cho production
+- `npm run preview` - Preview build production
+- `npm run lint` - Chạy ESLint để kiểm tra code
+
+## 📝 Dữ liệu mẫu
+
+Ứng dụng đi kèm với 3 cuốn sách mẫu:
+- The Great Gatsby (F. Scott Fitzgerald, 1925)
+- A Brief History of Time (Stephen Hawking, 1988)
+- Sapiens (Yuval Noah Harari, 2011)
+
+## 🤝 Đóng góp
+
+Mọi đóng góp đều được chào đón! Hãy tạo issue hoặc pull request nếu bạn muốn cải thiện dự án.
+
+## 📄 License
+
+MIT License - xem file [LICENSE](LICENSE) để biết thêm chi tiết.
